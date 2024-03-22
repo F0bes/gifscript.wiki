@@ -4,7 +4,7 @@ The first step of the gifscript process (once the input has been read) is tokeni
 gifscript supports C style and C++ style comments.
 ```
 /*
-  all of this will be ignored by the tokenizer
+  all of this will be ignored by the lexer
   even this line
 */
 // And this line too!
@@ -24,24 +24,23 @@ To keep from duplicating information, I'll keep this section simple. A register 
 ## Modifiers
 To also keep from duplicating information, please refer to the register information page for modifier tokens.
 
-## Vectors
-Vectors are simple, too simple actually. Currently float support and hexadecimal is lackluster (or non-existent) so for now, vectors are decimal only.
+## Constants
+- Integer -> `123`
+- Hexadecimal -> `0x123`,`x123` (0 prefix is optional)
+- Floating Point -> `123.456f`,`123.456` (f suffix is optional)
 
-`vec2` -> `123,456`  
-`vec3` -> `123,456,789`  
-`vec4` -> `123,456,789,012`  
+**Do know that 123.0f does not equal 123! Internally it is bitcasted and in this example will emit`0x42f60000`.**
+
+## Vectors
+Vectors are simple, any of the above constants are accepted for each segment of a vector.
+
+- `vec2` -> `123,0x456`  
+- `vec3` -> `123,0x456,789.0f`  
+- `vec4` -> `123,0x456,789.0f,x12`  
 
 ```
 SCISSOR 200,300,100,200 // Pushes a vec4 to SCISSOR
-```
-
-## Constants
-Integer and hexadecimal constants are supported.
-
-```
-// Both are correct
-LABEL 0x1234
-SIGNAL 5432
+LABEL 0x100,0xFFF // Pushes a vec2 to LABEL
 ```
 
 ## Block Controls
